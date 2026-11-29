@@ -1,5 +1,7 @@
 # SOC Metrics Tracker
 
+[![CI](https://github.com/rumaiiis/soc-metrics-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/rumaiiis/soc-metrics-tracker/actions/workflows/ci.yml)
+
 A Python CLI tool for calculating and visualizing Security Operations Center (SOC) performance metrics. Ingests alert and incident data from CSV/JSON files, computes key operational metrics (MTTD, MTTR, false positive rate, SLA compliance), and generates a dark-themed HTML dashboard for SOC managers.
 
 ## Architecture
