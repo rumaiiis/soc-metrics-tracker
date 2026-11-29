@@ -210,6 +210,11 @@ pytest tests/test_metrics.py -v
 - **Static HTML output** -- The dashboard is a single static HTML file with inline SVG charts. It does not support interactive filtering, drill-down, or live updates.
 - **No authentication** -- There is no access control or multi-tenancy. The tool runs locally and trusts all input data.
 
+## See Also
+
+- [sentinel-coverage-dashboard](https://github.com/rumaiiis/sentinel-coverage-dashboard) -- MITRE ATT&CK coverage mapping and gap analysis for Sentinel
+- [ir-playbook-runner](https://github.com/rumaiiis/ir-playbook-runner) -- YAML-based IR playbook execution with API integrations
+
 ## Author
 
 **Rumais PP** -- Cyber Threat Detection Engineer -- [rumaiiis.github.io](https://rumaiiis.github.io) -- [LinkedIn](https://www.linkedin.com/in/rumais-pp)
