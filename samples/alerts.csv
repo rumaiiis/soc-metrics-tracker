@@ -1,0 +1,201 @@
+alert_id,timestamp,source,severity,title,status,analyst,event_time
+ALT-00001,2026-10-07T18:34:24,Palo Alto Firewall,medium,Outbound connection to newly registered domain,new,Bob Martinez,2026-10-07T16:48:51
+ALT-00002,2026-10-21T11:34:28,Microsoft Defender,high,Unauthorized access to sensitive file share,closed,Alice Chen,2026-10-21T11:30:18
+ALT-00003,2026-10-28T05:53:52,Microsoft Defender,critical,Ransomware execution detected on endpoint,triaged,Eli Petrov,2026-10-28T05:46:05
+ALT-00004,2026-10-29T14:32:39,Suricata IDS,low,Non-standard port usage by known application,false_positive,Bob Martinez,2026-10-29T13:06:42
+ALT-00005,2026-10-21T12:22:53,Wazuh HIDS,low,Software installation without approval ticket,new,Bob Martinez,2026-10-21T10:39:59
+ALT-00006,2026-10-05T12:03:24,Wazuh HIDS,high,Suspicious PowerShell execution with encoded command,triaged,Charlie Kim,2026-10-05T11:35:28
+ALT-00007,2026-10-23T07:16:07,Microsoft Defender,high,Suspicious PowerShell execution with encoded command,closed,Charlie Kim,2026-10-23T06:37:31
+ALT-00008,2026-10-31T12:25:06,Sentinel SIEM,high,Lateral movement detected via PsExec,false_positive,Eli Petrov,2026-10-31T11:40:53
+ALT-00009,2026-10-03T05:23:21,CrowdStrike EDR,low,Informational scan from internal vulnerability scanner,closed,Farah Nouri,2026-10-03T04:11:08
+ALT-00010,2026-10-19T10:52:44,Wazuh HIDS,low,Informational scan from internal vulnerability scanner,false_positive,Bob Martinez,2026-10-19T09:26:50
+ALT-00011,2026-10-11T04:05:36,CrowdStrike EDR,medium,USB device connected to restricted workstation,false_positive,Charlie Kim,2026-10-11T02:29:06
+ALT-00012,2026-10-31T19:48:11,Elastic SIEM,high,Unauthorized access to sensitive file share,false_positive,Alice Chen,2026-10-31T19:34:31
+ALT-00013,2026-10-28T00:53:36,Suricata IDS,medium,USB device connected to restricted workstation,triaged,Dana Okafor,2026-10-28T00:18:37
+ALT-00014,2026-10-02T13:23:58,Wazuh HIDS,low,Scheduled task created by standard user,false_positive,Alice Chen,2026-10-02T11:47:50
+ALT-00015,2026-10-11T07:43:40,Microsoft Defender,medium,USB device connected to restricted workstation,new,Farah Nouri,2026-10-11T06:09:11
+ALT-00016,2026-10-13T20:36:27,Elastic SIEM,medium,Outbound connection to newly registered domain,false_positive,Dana Okafor,2026-10-13T20:12:24
+ALT-00017,2026-10-21T19:09:41,Palo Alto Firewall,high,Unauthorized access to sensitive file share,closed,Farah Nouri,2026-10-21T18:27:51
+ALT-00018,2026-10-05T09:55:01,CrowdStrike EDR,medium,Anomalous DNS query volume detected,triaged,Eli Petrov,2026-10-05T08:06:50
+ALT-00019,2026-10-29T22:52:00,Elastic SIEM,critical,Domain admin account compromised,triaged,Bob Martinez,2026-10-29T22:48:50
+ALT-00020,2026-10-27T20:33:17,Suricata IDS,medium,USB device connected to restricted workstation,closed,Eli Petrov,2026-10-27T20:26:43
+ALT-00021,2026-10-17T12:19:59,Microsoft Defender,low,Software installation without approval ticket,triaged,Charlie Kim,2026-10-17T11:39:32
+ALT-00022,2026-10-13T18:52:13,Sentinel SIEM,medium,Suspicious registry modification detected,triaged,Farah Nouri,2026-10-13T17:38:53
+ALT-00023,2026-10-25T15:28:12,Sentinel SIEM,low,Browser extension installation detected,closed,Farah Nouri,2026-10-25T12:31:55
+ALT-00024,2026-10-01T00:39:58,CrowdStrike EDR,high,Unauthorized access to sensitive file share,closed,Eli Petrov,2026-09-30T23:57:05
+ALT-00025,2026-10-03T19:29:15,Palo Alto Firewall,medium,Outbound connection to newly registered domain,new,Charlie Kim,2026-10-03T18:51:22
+ALT-00026,2026-10-04T08:38:18,Sentinel SIEM,low,Non-standard port usage by known application,false_positive,Farah Nouri,2026-10-04T06:02:51
+ALT-00027,2026-10-13T20:48:48,Suricata IDS,low,Scheduled task created by standard user,triaged,Eli Petrov,2026-10-13T18:14:43
+ALT-00028,2026-10-10T18:21:28,CrowdStrike EDR,low,Software installation without approval ticket,closed,Eli Petrov,2026-10-10T16:46:21
+ALT-00029,2026-10-22T22:01:10,Palo Alto Firewall,medium,Service account used outside business hours,closed,Dana Okafor,2026-10-22T21:39:39
+ALT-00030,2026-10-12T04:06:11,Sentinel SIEM,high,Unauthorized access to sensitive file share,triaged,Eli Petrov,2026-10-12T03:24:01
+ALT-00031,2026-10-04T06:31:37,Elastic SIEM,high,Brute force attack on RDP service,triaged,Alice Chen,2026-10-04T06:27:29
+ALT-00032,2026-10-24T13:32:55,CrowdStrike EDR,low,Software installation without approval ticket,new,Charlie Kim,2026-10-24T12:24:25
+ALT-00033,2026-10-12T19:06:44,Microsoft Defender,medium,Anomalous DNS query volume detected,false_positive,Eli Petrov,2026-10-12T17:14:37
+ALT-00034,2026-10-21T22:12:39,Sentinel SIEM,medium,Suspicious registry modification detected,closed,Alice Chen,2026-10-21T21:19:17
+ALT-00035,2026-10-05T18:39:54,Elastic SIEM,medium,Suspicious registry modification detected,closed,Alice Chen,2026-10-05T18:26:38
+ALT-00036,2026-10-10T07:13:07,Wazuh HIDS,medium,Outbound connection to newly registered domain,closed,Alice Chen,2026-10-10T06:42:09
+ALT-00037,2026-10-13T03:02:44,CrowdStrike EDR,medium,Anomalous DNS query volume detected,triaged,Charlie Kim,2026-10-13T02:47:27
+ALT-00038,2026-10-27T05:49:50,Microsoft Defender,medium,Failed login attempts from unusual geolocation,false_positive,Alice Chen,2026-10-27T03:50:42
+ALT-00039,2026-10-20T17:30:24,Wazuh HIDS,critical,Active C2 communication to known threat actor,triaged,Bob Martinez,2026-10-20T17:12:50
+ALT-00040,2026-10-01T02:30:40,Sentinel SIEM,medium,Anomalous DNS query volume detected,false_positive,Bob Martinez,2026-10-01T01:32:22
+ALT-00041,2026-10-27T23:31:01,Suricata IDS,high,Phishing email with malicious attachment opened,closed,Charlie Kim,2026-10-27T22:43:50
+ALT-00042,2026-10-29T02:47:38,Palo Alto Firewall,low,Informational scan from internal vulnerability scanner,triaged,Bob Martinez,2026-10-29T00:09:35
+ALT-00043,2026-10-25T09:51:47,Sentinel SIEM,critical,Domain admin account compromised,closed,Eli Petrov,2026-10-25T09:32:40
+ALT-00044,2026-10-29T21:15:58,Sentinel SIEM,high,Suspicious PowerShell execution with encoded command,false_positive,Bob Martinez,2026-10-29T21:09:20
+ALT-00045,2026-10-29T02:29:22,Sentinel SIEM,medium,Outbound connection to newly registered domain,triaged,Eli Petrov,2026-10-29T01:03:12
+ALT-00046,2026-10-26T09:05:09,Elastic SIEM,critical,Data exfiltration to external IP detected,triaged,Eli Petrov,2026-10-26T08:53:22
+ALT-00047,2026-10-13T21:27:48,Elastic SIEM,low,Scheduled task created by standard user,triaged,Charlie Kim,2026-10-13T19:29:44
+ALT-00048,2026-10-01T10:51:11,Suricata IDS,high,Suspicious PowerShell execution with encoded command,closed,Charlie Kim,2026-10-01T10:17:54
+ALT-00049,2026-10-11T08:20:33,Sentinel SIEM,medium,Service account used outside business hours,closed,Alice Chen,2026-10-11T07:06:29
+ALT-00050,2026-10-14T20:02:03,Sentinel SIEM,high,Lateral movement detected via PsExec,false_positive,Bob Martinez,2026-10-14T19:49:17
+ALT-00051,2026-10-26T16:15:38,Palo Alto Firewall,medium,Suspicious registry modification detected,closed,Eli Petrov,2026-10-26T16:09:34
+ALT-00052,2026-10-13T20:07:30,Elastic SIEM,medium,Outbound connection to newly registered domain,closed,Alice Chen,2026-10-13T19:46:45
+ALT-00053,2026-10-30T08:40:40,CrowdStrike EDR,low,Browser extension installation detected,false_positive,Charlie Kim,2026-10-30T07:33:10
+ALT-00054,2026-10-24T17:10:51,Elastic SIEM,low,VPN connection from new device,triaged,Charlie Kim,2026-10-24T15:52:17
+ALT-00055,2026-10-14T10:21:20,Sentinel SIEM,low,Non-standard port usage by known application,false_positive,Farah Nouri,2026-10-14T09:59:18
+ALT-00056,2026-10-22T10:46:32,Elastic SIEM,critical,Active C2 communication to known threat actor,closed,Charlie Kim,2026-10-22T10:26:43
+ALT-00057,2026-10-08T05:39:38,Sentinel SIEM,low,Software installation without approval ticket,closed,Alice Chen,2026-10-08T03:00:40
+ALT-00058,2026-10-07T04:29:05,Microsoft Defender,critical,Domain admin account compromised,closed,Bob Martinez,2026-10-07T04:26:40
+ALT-00059,2026-10-11T04:45:24,Wazuh HIDS,medium,USB device connected to restricted workstation,false_positive,Alice Chen,2026-10-11T03:07:17
+ALT-00060,2026-10-31T03:07:23,Wazuh HIDS,high,Phishing email with malicious attachment opened,triaged,Eli Petrov,2026-10-31T02:14:14
+ALT-00061,2026-10-21T00:21:28,Wazuh HIDS,high,Brute force attack on RDP service,false_positive,Bob Martinez,2026-10-21T00:17:47
+ALT-00062,2026-10-13T01:08:08,Wazuh HIDS,high,Privilege escalation attempt via UAC bypass,false_positive,Dana Okafor,2026-10-13T00:47:56
+ALT-00063,2026-10-11T19:09:14,Suricata IDS,high,Phishing email with malicious attachment opened,closed,Alice Chen,2026-10-11T18:53:37
+ALT-00064,2026-10-02T03:34:15,Palo Alto Firewall,low,Scheduled task created by standard user,closed,Bob Martinez,2026-10-02T02:31:31
+ALT-00065,2026-10-25T17:30:02,Sentinel SIEM,medium,USB device connected to restricted workstation,triaged,Charlie Kim,2026-10-25T16:30:28
+ALT-00066,2026-10-13T16:20:15,Palo Alto Firewall,medium,Failed login attempts from unusual geolocation,false_positive,Alice Chen,2026-10-13T15:50:53
+ALT-00067,2026-10-22T02:18:12,Sentinel SIEM,medium,Service account used outside business hours,false_positive,Alice Chen,2026-10-22T01:26:01
+ALT-00068,2026-10-19T16:47:06,Microsoft Defender,low,Informational scan from internal vulnerability scanner,closed,Eli Petrov,2026-10-19T13:59:40
+ALT-00069,2026-10-27T03:20:31,Suricata IDS,high,Unauthorized access to sensitive file share,new,Alice Chen,2026-10-27T02:31:38
+ALT-00070,2026-10-21T22:29:52,Elastic SIEM,low,Browser extension installation detected,false_positive,Bob Martinez,2026-10-21T22:00:46
+ALT-00071,2026-10-07T01:11:56,Microsoft Defender,low,Software installation without approval ticket,false_positive,Charlie Kim,2026-10-06T23:39:56
+ALT-00072,2026-10-15T08:27:47,Palo Alto Firewall,medium,Suspicious registry modification detected,closed,Dana Okafor,2026-10-15T07:07:06
+ALT-00073,2026-10-09T10:45:23,Suricata IDS,high,Privilege escalation attempt via UAC bypass,closed,Farah Nouri,2026-10-09T10:01:22
+ALT-00074,2026-10-14T22:16:43,Wazuh HIDS,medium,USB device connected to restricted workstation,closed,Alice Chen,2026-10-14T21:43:02
+ALT-00075,2026-10-22T10:43:04,Elastic SIEM,medium,Anomalous DNS query volume detected,closed,Charlie Kim,2026-10-22T09:37:42
+ALT-00076,2026-10-05T02:47:38,Wazuh HIDS,medium,Outbound connection to newly registered domain,closed,Farah Nouri,2026-10-05T02:03:54
+ALT-00077,2026-10-16T01:39:53,Palo Alto Firewall,medium,Outbound connection to newly registered domain,closed,Alice Chen,2026-10-16T01:04:13
+ALT-00078,2026-10-30T16:11:08,Sentinel SIEM,low,Non-standard port usage by known application,triaged,Bob Martinez,2026-10-30T15:41:15
+ALT-00079,2026-10-19T15:22:02,Microsoft Defender,medium,Suspicious registry modification detected,false_positive,Bob Martinez,2026-10-19T14:09:33
+ALT-00080,2026-10-21T15:19:52,Elastic SIEM,medium,Failed login attempts from unusual geolocation,triaged,Alice Chen,2026-10-21T14:45:00
+ALT-00081,2026-10-28T01:25:29,Microsoft Defender,high,Suspicious PowerShell execution with encoded command,false_positive,Dana Okafor,2026-10-28T01:06:29
+ALT-00082,2026-10-26T18:48:48,CrowdStrike EDR,low,Software installation without approval ticket,triaged,Dana Okafor,2026-10-26T16:06:11
+ALT-00083,2026-10-25T12:06:33,Suricata IDS,medium,Suspicious registry modification detected,false_positive,Eli Petrov,2026-10-25T11:03:18
+ALT-00084,2026-10-22T20:22:09,CrowdStrike EDR,low,Non-standard port usage by known application,closed,Farah Nouri,2026-10-22T19:01:23
+ALT-00085,2026-10-31T10:12:53,Palo Alto Firewall,low,Non-standard port usage by known application,false_positive,Eli Petrov,2026-10-31T08:57:34
+ALT-00086,2026-10-17T07:17:26,Palo Alto Firewall,high,Lateral movement detected via PsExec,triaged,Bob Martinez,2026-10-17T06:53:37
+ALT-00087,2026-10-08T10:01:51,CrowdStrike EDR,low,Non-standard port usage by known application,new,Bob Martinez,2026-10-08T08:53:26
+ALT-00088,2026-10-04T00:32:41,Microsoft Defender,critical,Domain admin account compromised,closed,Dana Okafor,2026-10-04T00:24:38
+ALT-00089,2026-10-01T22:45:22,Wazuh HIDS,low,Software installation without approval ticket,closed,Eli Petrov,2026-10-01T19:58:10
+ALT-00090,2026-10-21T08:11:42,Palo Alto Firewall,medium,Anomalous DNS query volume detected,new,Charlie Kim,2026-10-21T06:53:13
+ALT-00091,2026-10-11T15:38:41,Microsoft Defender,low,Non-standard port usage by known application,closed,Bob Martinez,2026-10-11T14:14:10
+ALT-00092,2026-10-20T15:03:47,Palo Alto Firewall,medium,Suspicious registry modification detected,new,Farah Nouri,2026-10-20T13:19:55
+ALT-00093,2026-10-02T07:25:05,CrowdStrike EDR,high,Unauthorized access to sensitive file share,closed,Eli Petrov,2026-10-02T06:56:12
+ALT-00094,2026-10-07T14:06:04,Sentinel SIEM,medium,Anomalous DNS query volume detected,closed,Farah Nouri,2026-10-07T12:58:02
+ALT-00095,2026-10-16T20:48:10,Palo Alto Firewall,high,Phishing email with malicious attachment opened,triaged,Bob Martinez,2026-10-16T20:23:08
+ALT-00096,2026-10-04T23:25:39,Wazuh HIDS,low,Browser extension installation detected,closed,Dana Okafor,2026-10-04T21:07:14
+ALT-00097,2026-10-02T22:54:14,Palo Alto Firewall,critical,Ransomware execution detected on endpoint,closed,Bob Martinez,2026-10-02T22:27:30
+ALT-00098,2026-10-08T09:32:17,Wazuh HIDS,critical,Data exfiltration to external IP detected,triaged,Alice Chen,2026-10-08T09:23:09
+ALT-00099,2026-10-13T10:32:43,Microsoft Defender,high,Phishing email with malicious attachment opened,closed,Bob Martinez,2026-10-13T09:38:22
+ALT-00100,2026-10-08T22:48:03,Elastic SIEM,medium,Failed login attempts from unusual geolocation,closed,Farah Nouri,2026-10-08T22:00:35
+ALT-00101,2026-10-19T05:15:51,Palo Alto Firewall,high,Privilege escalation attempt via UAC bypass,new,Eli Petrov,2026-10-19T04:46:47
+ALT-00102,2026-10-12T18:56:24,Microsoft Defender,low,Software installation without approval ticket,triaged,Farah Nouri,2026-10-12T18:18:35
+ALT-00103,2026-10-28T11:21:33,Elastic SIEM,low,Informational scan from internal vulnerability scanner,closed,Eli Petrov,2026-10-28T11:00:21
+ALT-00104,2026-10-17T13:33:47,Palo Alto Firewall,medium,Service account used outside business hours,closed,Alice Chen,2026-10-17T13:27:04
+ALT-00105,2026-10-31T20:30:37,Sentinel SIEM,low,Browser extension installation detected,false_positive,Dana Okafor,2026-10-31T18:15:05
+ALT-00106,2026-10-14T02:40:07,Elastic SIEM,low,Software installation without approval ticket,closed,Eli Petrov,2026-10-13T23:41:56
+ALT-00107,2026-10-29T18:16:58,Suricata IDS,low,Non-standard port usage by known application,closed,Dana Okafor,2026-10-29T16:53:41
+ALT-00108,2026-10-12T20:07:17,Sentinel SIEM,medium,Anomalous DNS query volume detected,triaged,Charlie Kim,2026-10-12T18:19:50
+ALT-00109,2026-10-24T23:54:31,Suricata IDS,medium,Failed login attempts from unusual geolocation,closed,Charlie Kim,2026-10-24T23:05:09
+ALT-00110,2026-10-14T13:49:32,Wazuh HIDS,high,Lateral movement detected via PsExec,triaged,Charlie Kim,2026-10-14T13:06:51
+ALT-00111,2026-10-05T03:44:46,Sentinel SIEM,low,Scheduled task created by standard user,triaged,Eli Petrov,2026-10-05T02:28:52
+ALT-00112,2026-10-24T02:41:19,Wazuh HIDS,low,Software installation without approval ticket,closed,Bob Martinez,2026-10-24T00:17:18
+ALT-00113,2026-10-12T19:28:15,Palo Alto Firewall,medium,Anomalous DNS query volume detected,new,Bob Martinez,2026-10-12T18:41:27
+ALT-00114,2026-10-21T15:44:52,Microsoft Defender,medium,USB device connected to restricted workstation,closed,Eli Petrov,2026-10-21T13:58:02
+ALT-00115,2026-10-13T04:54:23,Suricata IDS,medium,USB device connected to restricted workstation,closed,Charlie Kim,2026-10-13T04:17:55
+ALT-00116,2026-10-09T23:42:54,Sentinel SIEM,high,Unauthorized access to sensitive file share,triaged,Farah Nouri,2026-10-09T23:27:50
+ALT-00117,2026-10-29T23:18:41,Elastic SIEM,high,Unauthorized access to sensitive file share,closed,Eli Petrov,2026-10-29T22:57:22
+ALT-00118,2026-10-09T17:03:52,Palo Alto Firewall,low,Browser extension installation detected,false_positive,Bob Martinez,2026-10-09T15:31:20
+ALT-00119,2026-10-27T20:42:35,Palo Alto Firewall,critical,Ransomware execution detected on endpoint,closed,Alice Chen,2026-10-27T20:31:37
+ALT-00120,2026-10-01T14:17:24,Wazuh HIDS,low,Informational scan from internal vulnerability scanner,triaged,Dana Okafor,2026-10-01T11:30:39
+ALT-00121,2026-10-13T06:09:31,Palo Alto Firewall,medium,Failed login attempts from unusual geolocation,closed,Bob Martinez,2026-10-13T04:59:18
+ALT-00122,2026-10-31T13:21:26,Suricata IDS,high,Unauthorized access to sensitive file share,triaged,Alice Chen,2026-10-31T12:32:35
+ALT-00123,2026-10-13T01:09:48,Microsoft Defender,critical,Ransomware execution detected on endpoint,triaged,Charlie Kim,2026-10-13T01:04:46
+ALT-00124,2026-10-26T08:50:28,Microsoft Defender,medium,Outbound connection to newly registered domain,closed,Eli Petrov,2026-10-26T07:53:32
+ALT-00125,2026-10-15T19:47:37,Wazuh HIDS,medium,Anomalous DNS query volume detected,closed,Eli Petrov,2026-10-15T18:24:59
+ALT-00126,2026-10-31T08:46:40,Elastic SIEM,medium,Outbound connection to newly registered domain,closed,Alice Chen,2026-10-31T08:12:52
+ALT-00127,2026-10-04T15:27:24,CrowdStrike EDR,high,Unauthorized access to sensitive file share,triaged,Bob Martinez,2026-10-04T15:14:43
+ALT-00128,2026-10-02T14:01:41,Microsoft Defender,critical,Credential dumping via LSASS memory access,closed,Dana Okafor,2026-10-02T13:52:47
+ALT-00129,2026-10-12T07:57:30,Wazuh HIDS,medium,Failed login attempts from unusual geolocation,triaged,Dana Okafor,2026-10-12T07:16:23
+ALT-00130,2026-10-06T13:43:26,Elastic SIEM,low,Non-standard port usage by known application,closed,Bob Martinez,2026-10-06T11:04:44
+ALT-00131,2026-10-03T21:29:00,Palo Alto Firewall,high,Suspicious PowerShell execution with encoded command,triaged,Bob Martinez,2026-10-03T21:15:41
+ALT-00132,2026-10-22T07:39:03,Wazuh HIDS,low,Browser extension installation detected,closed,Eli Petrov,2026-10-22T06:55:06
+ALT-00133,2026-10-27T05:07:26,Suricata IDS,medium,Service account used outside business hours,closed,Charlie Kim,2026-10-27T03:55:01
+ALT-00134,2026-10-30T07:22:38,Suricata IDS,medium,USB device connected to restricted workstation,closed,Farah Nouri,2026-10-30T06:43:27
+ALT-00135,2026-10-02T00:10:12,Elastic SIEM,critical,Data exfiltration to external IP detected,triaged,Eli Petrov,2026-10-01T23:43:06
+ALT-00136,2026-10-26T04:38:12,Sentinel SIEM,medium,Anomalous DNS query volume detected,triaged,Bob Martinez,2026-10-26T03:04:15
+ALT-00137,2026-10-24T20:54:07,Microsoft Defender,medium,Suspicious registry modification detected,triaged,Dana Okafor,2026-10-24T20:36:40
+ALT-00138,2026-10-08T19:22:28,Palo Alto Firewall,medium,Failed login attempts from unusual geolocation,closed,Farah Nouri,2026-10-08T18:32:27
+ALT-00139,2026-10-02T18:45:18,Elastic SIEM,medium,Service account used outside business hours,closed,Dana Okafor,2026-10-02T17:38:13
+ALT-00140,2026-10-01T01:20:27,Sentinel SIEM,high,Unauthorized access to sensitive file share,triaged,Dana Okafor,2026-10-01T00:33:34
+ALT-00141,2026-10-18T13:30:12,Sentinel SIEM,low,VPN connection from new device,closed,Bob Martinez,2026-10-18T11:04:05
+ALT-00142,2026-10-07T08:38:29,CrowdStrike EDR,medium,Service account used outside business hours,false_positive,Charlie Kim,2026-10-07T07:54:10
+ALT-00143,2026-10-30T13:23:12,Sentinel SIEM,medium,Suspicious registry modification detected,closed,Alice Chen,2026-10-30T11:29:05
+ALT-00144,2026-10-20T19:20:36,Microsoft Defender,high,Unauthorized access to sensitive file share,triaged,Alice Chen,2026-10-20T19:12:15
+ALT-00145,2026-10-08T11:23:21,Sentinel SIEM,high,Suspicious PowerShell execution with encoded command,closed,Dana Okafor,2026-10-08T10:47:20
+ALT-00146,2026-10-24T10:09:09,Elastic SIEM,low,Non-standard port usage by known application,triaged,Charlie Kim,2026-10-24T07:50:13
+ALT-00147,2026-10-25T16:08:36,Suricata IDS,high,Unauthorized access to sensitive file share,closed,Bob Martinez,2026-10-25T15:15:40
+ALT-00148,2026-10-25T15:33:26,Palo Alto Firewall,low,Browser extension installation detected,false_positive,Dana Okafor,2026-10-25T14:10:29
+ALT-00149,2026-10-24T18:28:20,Palo Alto Firewall,low,VPN connection from new device,triaged,Eli Petrov,2026-10-24T17:37:46
+ALT-00150,2026-10-19T07:28:53,Palo Alto Firewall,medium,Service account used outside business hours,closed,Eli Petrov,2026-10-19T06:21:43
+ALT-00151,2026-10-19T14:11:36,Elastic SIEM,low,VPN connection from new device,false_positive,Bob Martinez,2026-10-19T12:57:50
+ALT-00152,2026-10-19T12:09:59,Palo Alto Firewall,low,Non-standard port usage by known application,closed,Farah Nouri,2026-10-19T10:14:34
+ALT-00153,2026-10-02T19:07:51,Elastic SIEM,low,Non-standard port usage by known application,false_positive,Bob Martinez,2026-10-02T18:23:23
+ALT-00154,2026-10-05T20:10:21,Wazuh HIDS,medium,Anomalous DNS query volume detected,closed,Alice Chen,2026-10-05T18:53:33
+ALT-00155,2026-10-08T11:50:37,CrowdStrike EDR,low,Software installation without approval ticket,new,Dana Okafor,2026-10-08T11:20:12
+ALT-00156,2026-10-20T07:06:05,Palo Alto Firewall,medium,Suspicious registry modification detected,false_positive,Eli Petrov,2026-10-20T05:32:22
+ALT-00157,2026-10-16T08:56:13,Elastic SIEM,high,Phishing email with malicious attachment opened,closed,Eli Petrov,2026-10-16T08:11:26
+ALT-00158,2026-10-30T23:23:32,Wazuh HIDS,low,Informational scan from internal vulnerability scanner,false_positive,Eli Petrov,2026-10-30T22:54:51
+ALT-00159,2026-10-05T09:17:58,Palo Alto Firewall,high,Privilege escalation attempt via UAC bypass,closed,Bob Martinez,2026-10-05T08:46:21
+ALT-00160,2026-10-09T01:49:44,Elastic SIEM,low,Non-standard port usage by known application,false_positive,Alice Chen,2026-10-09T00:17:58
+ALT-00161,2026-10-18T09:38:24,Wazuh HIDS,low,Browser extension installation detected,new,Alice Chen,2026-10-18T07:46:03
+ALT-00162,2026-10-09T17:46:53,Suricata IDS,medium,Suspicious registry modification detected,triaged,Eli Petrov,2026-10-09T17:18:41
+ALT-00163,2026-10-12T16:35:13,Suricata IDS,high,Privilege escalation attempt via UAC bypass,closed,Eli Petrov,2026-10-12T15:59:15
+ALT-00164,2026-10-23T07:26:18,Suricata IDS,low,Browser extension installation detected,triaged,Farah Nouri,2026-10-23T06:06:35
+ALT-00165,2026-10-27T12:49:58,Suricata IDS,medium,Suspicious registry modification detected,false_positive,Charlie Kim,2026-10-27T12:23:24
+ALT-00166,2026-10-13T03:23:07,Microsoft Defender,critical,Domain admin account compromised,false_positive,Charlie Kim,2026-10-13T03:06:32
+ALT-00167,2026-10-12T12:21:52,Suricata IDS,low,Informational scan from internal vulnerability scanner,triaged,Dana Okafor,2026-10-12T10:27:44
+ALT-00168,2026-10-20T05:08:49,Elastic SIEM,medium,Failed login attempts from unusual geolocation,closed,Charlie Kim,2026-10-20T04:26:21
+ALT-00169,2026-10-30T10:30:53,Wazuh HIDS,critical,Ransomware execution detected on endpoint,false_positive,Farah Nouri,2026-10-30T10:04:27
+ALT-00170,2026-10-18T02:29:01,Palo Alto Firewall,medium,Service account used outside business hours,false_positive,Bob Martinez,2026-10-18T01:54:07
+ALT-00171,2026-10-07T15:21:33,Elastic SIEM,medium,Suspicious registry modification detected,closed,Farah Nouri,2026-10-07T13:50:47
+ALT-00172,2026-10-02T14:52:20,Sentinel SIEM,high,Phishing email with malicious attachment opened,closed,Charlie Kim,2026-10-02T14:10:47
+ALT-00173,2026-10-21T04:05:46,Palo Alto Firewall,medium,Suspicious registry modification detected,triaged,Charlie Kim,2026-10-21T03:36:48
+ALT-00174,2026-10-14T05:31:02,Palo Alto Firewall,high,Unauthorized access to sensitive file share,closed,Eli Petrov,2026-10-14T04:32:21
+ALT-00175,2026-10-17T10:37:54,Suricata IDS,high,Privilege escalation attempt via UAC bypass,false_positive,Charlie Kim,2026-10-17T09:41:00
+ALT-00176,2026-10-20T07:01:04,CrowdStrike EDR,high,Privilege escalation attempt via UAC bypass,false_positive,Bob Martinez,2026-10-20T06:01:20
+ALT-00177,2026-10-13T20:06:59,Wazuh HIDS,low,Informational scan from internal vulnerability scanner,closed,Dana Okafor,2026-10-13T17:30:28
+ALT-00178,2026-10-29T09:03:42,Elastic SIEM,high,Lateral movement detected via PsExec,closed,Farah Nouri,2026-10-29T08:35:42
+ALT-00179,2026-10-23T21:18:37,Sentinel SIEM,low,Scheduled task created by standard user,false_positive,Farah Nouri,2026-10-23T21:01:47
+ALT-00180,2026-10-04T01:39:11,Palo Alto Firewall,medium,Outbound connection to newly registered domain,false_positive,Eli Petrov,2026-10-04T00:07:26
+ALT-00181,2026-10-06T15:56:14,Palo Alto Firewall,low,Non-standard port usage by known application,false_positive,Farah Nouri,2026-10-06T15:08:04
+ALT-00182,2026-10-12T09:33:42,Suricata IDS,critical,Ransomware execution detected on endpoint,new,Alice Chen,2026-10-12T09:14:22
+ALT-00183,2026-10-27T05:22:11,Elastic SIEM,high,Privilege escalation attempt via UAC bypass,closed,Farah Nouri,2026-10-27T04:51:35
+ALT-00184,2026-10-24T18:07:50,Suricata IDS,medium,Failed login attempts from unusual geolocation,false_positive,Farah Nouri,2026-10-24T16:38:47
+ALT-00185,2026-10-11T13:08:15,Sentinel SIEM,medium,USB device connected to restricted workstation,false_positive,Farah Nouri,2026-10-11T12:02:43
+ALT-00186,2026-10-18T19:58:34,Palo Alto Firewall,medium,Suspicious registry modification detected,triaged,Alice Chen,2026-10-18T18:39:14
+ALT-00187,2026-10-10T05:08:34,Sentinel SIEM,low,Browser extension installation detected,closed,Dana Okafor,2026-10-10T04:25:13
+ALT-00188,2026-10-29T23:43:31,Sentinel SIEM,low,Scheduled task created by standard user,false_positive,Farah Nouri,2026-10-29T23:27:42
+ALT-00189,2026-10-04T07:56:11,CrowdStrike EDR,critical,Active C2 communication to known threat actor,closed,Eli Petrov,2026-10-04T07:26:52
+ALT-00190,2026-10-08T03:54:47,CrowdStrike EDR,low,Browser extension installation detected,triaged,Bob Martinez,2026-10-08T01:02:03
+ALT-00191,2026-10-13T04:01:59,CrowdStrike EDR,critical,Data exfiltration to external IP detected,false_positive,Bob Martinez,2026-10-13T03:33:44
+ALT-00192,2026-10-18T09:22:57,Sentinel SIEM,high,Suspicious PowerShell execution with encoded command,closed,Bob Martinez,2026-10-18T08:27:02
+ALT-00193,2026-10-03T13:02:57,Sentinel SIEM,low,Browser extension installation detected,closed,Bob Martinez,2026-10-03T12:18:21
+ALT-00194,2026-10-22T18:16:42,Elastic SIEM,low,Non-standard port usage by known application,closed,Alice Chen,2026-10-22T16:27:51
+ALT-00195,2026-10-03T02:31:26,Microsoft Defender,medium,Service account used outside business hours,triaged,Bob Martinez,2026-10-03T00:47:09
+ALT-00196,2026-10-02T12:17:35,Microsoft Defender,low,Non-standard port usage by known application,false_positive,Charlie Kim,2026-10-02T11:50:59
+ALT-00197,2026-10-24T19:12:16,Suricata IDS,low,Informational scan from internal vulnerability scanner,false_positive,Farah Nouri,2026-10-24T17:01:09
+ALT-00198,2026-10-07T03:01:25,Microsoft Defender,critical,Ransomware execution detected on endpoint,triaged,Bob Martinez,2026-10-07T02:51:02
+ALT-00199,2026-10-30T00:00:43,Elastic SIEM,medium,Anomalous DNS query volume detected,closed,Charlie Kim,2026-10-29T22:43:17
+ALT-00200,2026-10-06T13:18:07,Suricata IDS,medium,Suspicious registry modification detected,closed,Alice Chen,2026-10-06T11:43:44

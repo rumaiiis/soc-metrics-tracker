@@ -1,0 +1,46 @@
+incident_id,alert_ids,created_at,resolved_at,severity,status,analyst,title
+INC-00001,ALT-00036;ALT-00140;ALT-00041;ALT-00022;ALT-00161;ALT-00163,2026-10-01T01:20:27,2026-10-01T16:42:25,low,closed,Alice Chen,Credential stuffing attack on web portal
+INC-00002,ALT-00133;ALT-00090,2026-10-21T08:11:42,,medium,open,Bob Martinez,Credential stuffing attack on web portal
+INC-00003,ALT-00190;ALT-00164;ALT-00018;ALT-00182;ALT-00197;ALT-00084,2026-10-05T09:55:01,2026-10-05T17:29:41,high,resolved,Dana Okafor,Malware infection via drive-by download
+INC-00004,ALT-00137;ALT-00120;ALT-00138;ALT-00110,2026-10-01T14:17:24,2026-10-02T11:00:54,low,resolved,Farah Nouri,Advanced persistent threat -- long-term access
+INC-00005,ALT-00125;ALT-00174;ALT-00175;ALT-00126;ALT-00124,2026-10-14T05:31:02,2026-10-14T08:48:01,medium,resolved,Eli Petrov,DDoS attack on public-facing infrastructure
+INC-00006,ALT-00060;ALT-00088,2026-10-04T00:32:41,2026-10-04T02:59:47,medium,resolved,Farah Nouri,Brute force attack on external-facing services
+INC-00007,ALT-00115;ALT-00178;ALT-00031;ALT-00079;ALT-00195;ALT-00073,2026-10-03T02:31:26,2026-10-03T09:27:49,high,closed,Farah Nouri,Ransomware containment -- host isolated
+INC-00008,ALT-00121;ALT-00188,2026-10-13T06:09:31,,high,investigating,Farah Nouri,Advanced persistent threat -- long-term access
+INC-00009,ALT-00200,2026-10-06T13:18:07,2026-10-06T17:00:26,high,resolved,Dana Okafor,Supply chain attack -- malicious dependency
+INC-00010,ALT-00026,2026-10-04T08:38:18,2026-10-04T13:10:30,medium,resolved,Charlie Kim,Credential stuffing attack on web portal
+INC-00011,ALT-00029,2026-10-22T22:01:10,2026-10-23T15:08:00,low,resolved,Charlie Kim,Ransomware containment -- host isolated
+INC-00012,ALT-00009;ALT-00105;ALT-00181;ALT-00062;ALT-00038;ALT-00008,2026-10-03T05:23:21,2026-10-04T01:14:49,low,resolved,Bob Martinez,Insider threat investigation -- data exfiltration
+INC-00013,ALT-00087;ALT-00072,2026-10-08T10:01:51,2026-10-08T17:22:35,medium,closed,Bob Martinez,DDoS attack on public-facing infrastructure
+INC-00014,ALT-00122;ALT-00109;ALT-00035;ALT-00049;ALT-00002,2026-10-05T18:39:54,2026-10-05T23:30:18,medium,closed,Charlie Kim,Brute force attack on external-facing services
+INC-00015,ALT-00066;ALT-00123,2026-10-13T01:09:48,2026-10-13T06:46:59,high,resolved,Farah Nouri,DDoS attack on public-facing infrastructure
+INC-00016,ALT-00139;ALT-00065;ALT-00004;ALT-00063;ALT-00058;ALT-00075,2026-10-02T18:45:18,,low,investigating,Dana Okafor,Supply chain attack -- malicious dependency
+INC-00017,ALT-00067;ALT-00099;ALT-00114;ALT-00142;ALT-00068,2026-10-07T08:38:29,2026-10-07T14:19:57,high,resolved,Alice Chen,Zero-day exploitation attempt detected
+INC-00018,ALT-00176;ALT-00039;ALT-00131,2026-10-03T21:29:00,2026-10-04T05:22:37,high,closed,Charlie Kim,Advanced persistent threat -- long-term access
+INC-00019,ALT-00151;ALT-00080;ALT-00023,2026-10-19T14:11:36,2026-10-19T15:39:36,high,resolved,Eli Petrov,Supply chain attack -- malicious dependency
+INC-00020,ALT-00091;ALT-00024;ALT-00007;ALT-00045,2026-10-01T00:39:58,2026-10-01T12:32:45,medium,resolved,Eli Petrov,Credential stuffing attack on web portal
+INC-00021,ALT-00051;ALT-00170;ALT-00053;ALT-00103;ALT-00107;ALT-00081,2026-10-18T02:29:01,,low,open,Farah Nouri,Credential stuffing attack on web portal
+INC-00022,ALT-00184;ALT-00146;ALT-00052;ALT-00162,2026-10-09T17:46:53,2026-10-10T04:15:59,low,resolved,Farah Nouri,Zero-day exploitation attempt detected
+INC-00023,ALT-00143;ALT-00102;ALT-00116;ALT-00050,2026-10-09T23:42:54,2026-10-10T20:10:19,low,resolved,Eli Petrov,Supply chain attack -- malicious dependency
+INC-00024,ALT-00180;ALT-00059,2026-10-04T01:39:11,2026-10-04T16:42:21,low,resolved,Alice Chen,Malware infection via drive-by download
+INC-00025,ALT-00034,2026-10-21T22:12:39,2026-10-21T23:24:55,high,resolved,Charlie Kim,Brute force attack on external-facing services
+INC-00026,ALT-00064;ALT-00106;ALT-00129;ALT-00098;ALT-00044;ALT-00003,2026-10-02T03:34:15,2026-10-02T14:01:58,medium,resolved,Alice Chen,Supply chain attack -- malicious dependency
+INC-00027,ALT-00157,2026-10-16T08:56:13,2026-10-16T10:21:08,critical,resolved,Bob Martinez,Ransomware containment -- host isolated
+INC-00028,ALT-00145;ALT-00147;ALT-00108;ALT-00001;ALT-00169,2026-10-07T18:34:24,,high,open,Dana Okafor,Phishing campaign targeting finance department
+INC-00029,ALT-00186,2026-10-18T19:58:34,,high,open,Eli Petrov,Advanced persistent threat -- long-term access
+INC-00030,ALT-00152;ALT-00057;ALT-00055;ALT-00135;ALT-00089;ALT-00014,2026-10-01T22:45:22,2026-10-02T11:11:22,low,closed,Farah Nouri,Insider threat investigation -- data exfiltration
+INC-00031,ALT-00193;ALT-00104;ALT-00199,2026-10-03T13:02:57,,medium,investigating,Bob Martinez,Unauthorized cloud resource provisioning
+INC-00032,ALT-00150;ALT-00094;ALT-00086;ALT-00192;ALT-00012;ALT-00083,2026-10-07T14:06:04,2026-10-07T23:29:53,medium,closed,Dana Okafor,Unauthorized cloud resource provisioning
+INC-00033,ALT-00159;ALT-00177;ALT-00011;ALT-00166;ALT-00078;ALT-00054,2026-10-05T09:17:58,2026-10-05T19:21:14,medium,resolved,Farah Nouri,Insider threat investigation -- data exfiltration
+INC-00034,ALT-00061;ALT-00006;ALT-00056;ALT-00092,2026-10-05T12:03:24,2026-10-05T16:52:14,medium,closed,Alice Chen,Advanced persistent threat -- long-term access
+INC-00035,ALT-00093;ALT-00168;ALT-00077;ALT-00030,2026-10-02T07:25:05,2026-10-02T09:56:15,critical,resolved,Alice Chen,Ransomware containment -- host isolated
+INC-00036,ALT-00019,2026-10-29T22:52:00,,medium,investigating,Farah Nouri,Malware infection via drive-by download
+INC-00037,ALT-00155;ALT-00194;ALT-00069;ALT-00158;ALT-00082;ALT-00021,2026-10-08T11:50:37,2026-10-08T22:52:42,medium,closed,Dana Okafor,Insider threat investigation -- data exfiltration
+INC-00038,ALT-00167,2026-10-12T12:21:52,2026-10-12T14:32:30,high,resolved,Dana Okafor,Ransomware containment -- host isolated
+INC-00039,ALT-00165,2026-10-27T12:49:58,2026-10-28T07:34:43,low,resolved,Farah Nouri,Ransomware containment -- host isolated
+INC-00040,ALT-00113,2026-10-12T19:28:15,,medium,investigating,Farah Nouri,Ransomware containment -- host isolated
+INC-00041,ALT-00136;ALT-00144;ALT-00085;ALT-00118;ALT-00171,2026-10-07T15:21:33,2026-10-07T23:51:46,medium,resolved,Eli Petrov,Phishing campaign targeting finance department
+INC-00042,ALT-00189;ALT-00027;ALT-00134;ALT-00020;ALT-00071;ALT-00076,2026-10-04T07:56:11,2026-10-05T02:25:47,low,resolved,Charlie Kim,Unauthorized cloud resource provisioning
+INC-00043,ALT-00043;ALT-00187;ALT-00048;ALT-00016;ALT-00149,2026-10-01T10:51:11,2026-10-01T14:08:27,critical,resolved,Alice Chen,Phishing campaign targeting finance department
+INC-00044,ALT-00013,2026-10-28T00:53:36,2026-10-28T02:45:06,critical,resolved,Charlie Kim,Advanced persistent threat -- long-term access
+INC-00045,ALT-00017,2026-10-21T19:09:41,2026-10-22T04:24:04,medium,resolved,Alice Chen,Unauthorized cloud resource provisioning
