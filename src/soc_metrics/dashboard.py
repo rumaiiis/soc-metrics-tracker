@@ -1,0 +1,500 @@
+"""Generate a dark-themed HTML dashboard for SOC metrics reporting."""
+
+from __future__ import annotations
+
+import html
+from pathlib import Path
+
+from soc_metrics.models import MetricsSummary
+
+
+def _severity_color(severity: str) -> str:
+    """Return a CSS color for a severity level."""
+    colors: dict[str, str] = {
+        "critical": "#e74c3c",
+        "high": "#e67e22",
+        "medium": "#f1c40f",
+        "low": "#3498db",
+    }
+    return colors.get(severity.lower(), "#95a5a6")
+
+
+def _status_color(status: str) -> str:
+    """Return a CSS color for a status value."""
+    colors: dict[str, str] = {
+        "new": "#3498db",
+        "triaged": "#9b59b6",
+        "closed": "#2ecc71",
+        "false_positive": "#e74c3c",
+        "open": "#e74c3c",
+        "investigating": "#e67e22",
+        "resolved": "#2ecc71",
+    }
+    return colors.get(status.lower(), "#95a5a6")
+
+
+def _sla_gauge_color(rate: float) -> str:
+    """Return a color for SLA compliance rate."""
+    if rate >= 90:
+        return "#2ecc71"
+    elif rate >= 70:
+        return "#f1c40f"
+    elif rate >= 50:
+        return "#e67e22"
+    return "#e74c3c"
+
+
+def _build_bar_chart_svg(
+    data: dict[str, int],
+    color_fn: callable,  # type: ignore[valid-type]
+    width: int = 400,
+    bar_height: int = 30,
+    gap: int = 8,
+) -> str:
+    """Build an inline SVG bar chart.
+
+    Args:
+        data: Dictionary mapping labels to values.
+        color_fn: Function that returns a CSS color for each label.
+        width: Total SVG width.
+        bar_height: Height of each bar.
+        gap: Gap between bars.
+
+    Returns:
+        SVG markup string.
+    """
+    if not data:
+        return "<p style='color: #888;'>No data available</p>"
+
+    max_val = max(data.values()) if data.values() else 1
+    label_width = 120
+    chart_width = width - label_width - 60
+    total_height = len(data) * (bar_height + gap) + gap
+
+    lines: list[str] = []
+    lines.append(
+        f'<svg width="{width}" height="{total_height}" '
+        f'xmlns="http://www.w3.org/2000/svg">'
+    )
+
+    y = gap
+    for label, value in data.items():
+        bar_width = int((value / max_val) * chart_width) if max_val > 0 else 0
+        color = color_fn(label)
+        escaped_label = html.escape(label.replace("_", " ").title())
+
+        lines.append(
+            f'  <text x="{label_width - 8}" y="{y + bar_height - 8}" '
+            f'fill="#ccc" font-size="13" text-anchor="end" '
+            f'font-family="monospace">{escaped_label}</text>'
+        )
+        lines.append(
+            f'  <rect x="{label_width}" y="{y}" width="{bar_width}" '
+            f'height="{bar_height - 4}" rx="4" fill="{color}" opacity="0.85"/>'
+        )
+        lines.append(
+            f'  <text x="{label_width + bar_width + 6}" y="{y + bar_height - 8}" '
+            f'fill="#eee" font-size="13" font-family="monospace">{value}</text>'
+        )
+        y += bar_height + gap
+
+    lines.append("</svg>")
+    return "\n".join(lines)
+
+
+def _build_sla_gauge_svg(rate: float, size: int = 150) -> str:
+    """Build an inline SVG gauge for SLA compliance.
+
+    Args:
+        rate: SLA compliance percentage (0-100).
+        size: Diameter of the gauge.
+
+    Returns:
+        SVG markup string.
+    """
+    center = size // 2
+    radius = center - 15
+    circumference = 2 * 3.14159 * radius
+    filled = (rate / 100) * circumference
+    color = _sla_gauge_color(rate)
+
+    return f"""<svg width="{size}" height="{size}" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="{center}" cy="{center}" r="{radius}"
+    fill="none" stroke="#333" stroke-width="12"/>
+  <circle cx="{center}" cy="{center}" r="{radius}"
+    fill="none" stroke="{color}" stroke-width="12"
+    stroke-dasharray="{filled:.1f} {circumference:.1f}"
+    stroke-linecap="round"
+    transform="rotate(-90 {center} {center})"/>
+  <text x="{center}" y="{center + 6}" fill="#eee" font-size="22"
+    text-anchor="middle" font-family="monospace" font-weight="bold">
+    {rate:.1f}%
+  </text>
+</svg>"""
+
+
+def _format_duration(seconds: float) -> str:
+    """Format seconds into a human-readable duration string."""
+    if seconds < 60:
+        return f"{seconds:.0f}s"
+    elif seconds < 3600:
+        return f"{seconds / 60:.1f}m"
+    else:
+        return f"{seconds / 3600:.1f}h"
+
+
+def generate_dashboard_html(summary: MetricsSummary) -> str:
+    """Generate a complete dark-themed HTML dashboard.
+
+    Args:
+        summary: MetricsSummary with all computed metrics.
+
+    Returns:
+        Complete HTML document as a string.
+    """
+    m = summary.metrics
+
+    period_text = "All time"
+    if summary.period_start and summary.period_end:
+        period_text = (
+            f"{summary.period_start.strftime('%Y-%m-%d %H:%M')} -- "
+            f"{summary.period_end.strftime('%Y-%m-%d %H:%M')}"
+        )
+
+    severity_chart = _build_bar_chart_svg(
+        m.alerts_by_severity, _severity_color, width=450
+    )
+    status_chart = _build_bar_chart_svg(
+        m.alerts_by_status, _status_color, width=450
+    )
+    incident_severity_chart = _build_bar_chart_svg(
+        m.incidents_by_severity, _severity_color, width=450
+    )
+    incident_status_chart = _build_bar_chart_svg(
+        m.incidents_by_status, _status_color, width=450
+    )
+    sla_gauge = _build_sla_gauge_svg(m.sla_compliance_rate)
+
+    # Build analyst leaderboard rows
+    analyst_rows = ""
+    for stat in summary.analyst_stats:
+        compliance_color = _sla_gauge_color(stat.sla_compliance_rate)
+        analyst_rows += f"""
+        <tr>
+          <td>{html.escape(stat.name)}</td>
+          <td>{stat.alerts_handled}</td>
+          <td>{stat.incidents_handled}</td>
+          <td>{stat.false_positives}</td>
+          <td>{stat.avg_response_time_hours:.1f}h</td>
+          <td style="color: {compliance_color}; font-weight: bold;">
+            {stat.sla_compliance_rate:.1f}%
+          </td>
+        </tr>"""
+
+    report_time = summary.report_generated_at.strftime("%Y-%m-%d %H:%M:%S")
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOC Metrics Dashboard</title>
+<style>
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  body {{
+    background: #0d1117;
+    color: #e6edf3;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    padding: 24px;
+    min-height: 100vh;
+  }}
+  .container {{ max-width: 1200px; margin: 0 auto; }}
+  .header {{
+    text-align: center;
+    padding: 32px 0;
+    border-bottom: 1px solid #21262d;
+    margin-bottom: 32px;
+  }}
+  .header h1 {{
+    font-size: 28px;
+    color: #58a6ff;
+    margin-bottom: 8px;
+  }}
+  .header .subtitle {{
+    color: #8b949e;
+    font-size: 14px;
+  }}
+  .metrics-grid {{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }}
+  .metric-card {{
+    background: #161b22;
+    border: 1px solid #21262d;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+  }}
+  .metric-card .label {{
+    font-size: 12px;
+    color: #8b949e;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }}
+  .metric-card .value {{
+    font-size: 32px;
+    font-weight: bold;
+    color: #58a6ff;
+    font-family: monospace;
+  }}
+  .metric-card .unit {{
+    font-size: 13px;
+    color: #8b949e;
+    margin-top: 4px;
+  }}
+  .section {{
+    margin-bottom: 32px;
+  }}
+  .section h2 {{
+    font-size: 20px;
+    color: #c9d1d9;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #21262d;
+  }}
+  .charts-grid {{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+    gap: 24px;
+  }}
+  .chart-card {{
+    background: #161b22;
+    border: 1px solid #21262d;
+    border-radius: 8px;
+    padding: 20px;
+  }}
+  .chart-card h3 {{
+    font-size: 15px;
+    color: #8b949e;
+    margin-bottom: 16px;
+  }}
+  .sla-section {{
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    background: #161b22;
+    border: 1px solid #21262d;
+    border-radius: 8px;
+    padding: 24px;
+  }}
+  .sla-info {{
+    flex: 1;
+  }}
+  .sla-info p {{
+    color: #8b949e;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }}
+  .sla-info .threshold {{
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid #21262d;
+  }}
+  .sla-info .threshold span:first-child {{
+    text-transform: capitalize;
+  }}
+  table {{
+    width: 100%;
+    border-collapse: collapse;
+    background: #161b22;
+    border: 1px solid #21262d;
+    border-radius: 8px;
+    overflow: hidden;
+  }}
+  th, td {{
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #21262d;
+  }}
+  th {{
+    background: #0d1117;
+    color: #8b949e;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }}
+  td {{
+    font-family: monospace;
+    font-size: 14px;
+  }}
+  tr:hover td {{
+    background: #1c2128;
+  }}
+  .footer {{
+    text-align: center;
+    padding: 24px 0;
+    color: #484f58;
+    font-size: 12px;
+    border-top: 1px solid #21262d;
+    margin-top: 32px;
+  }}
+  @media (max-width: 768px) {{
+    .charts-grid {{
+      grid-template-columns: 1fr;
+    }}
+    .sla-section {{
+      flex-direction: column;
+      text-align: center;
+    }}
+    .metrics-grid {{
+      grid-template-columns: repeat(2, 1fr);
+    }}
+  }}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>SOC Metrics Dashboard</h1>
+    <div class="subtitle">
+      Reporting Period: {html.escape(period_text)} |
+      Generated: {report_time}
+    </div>
+  </div>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="label">Mean Time to Detect</div>
+      <div class="value">{_format_duration(m.mttd_seconds)}</div>
+      <div class="unit">MTTD</div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Mean Time to Respond</div>
+      <div class="value">{_format_duration(m.mttr_seconds)}</div>
+      <div class="unit">MTTR</div>
+    </div>
+    <div class="metric-card">
+      <div class="label">False Positive Rate</div>
+      <div class="value">{m.false_positive_rate:.1f}%</div>
+      <div class="unit">of all alerts</div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Alert-to-Incident Ratio</div>
+      <div class="value">{m.alert_to_incident_ratio:.1f}:1</div>
+      <div class="unit">{m.total_alerts} alerts / {m.total_incidents} incidents</div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Total Alerts</div>
+      <div class="value">{m.total_alerts}</div>
+      <div class="unit">this period</div>
+    </div>
+    <div class="metric-card">
+      <div class="label">Total Incidents</div>
+      <div class="value">{m.total_incidents}</div>
+      <div class="unit">this period</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Alert Distribution</h2>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>By Severity</h3>
+        {severity_chart}
+      </div>
+      <div class="chart-card">
+        <h3>By Status</h3>
+        {status_chart}
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Incident Distribution</h2>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>By Severity</h3>
+        {incident_severity_chart}
+      </div>
+      <div class="chart-card">
+        <h3>By Status</h3>
+        {incident_status_chart}
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>SLA Compliance</h2>
+    <div class="sla-section">
+      {sla_gauge}
+      <div class="sla-info">
+        <p><strong>Overall SLA Compliance Rate</strong></p>
+        <p>Percentage of incidents resolved within severity-based SLA thresholds:</p>
+        <div class="threshold">
+          <span style="color: {_severity_color('critical')};">Critical</span>
+          <span>{summary.sla_config.critical_hours:.0f}h</span>
+        </div>
+        <div class="threshold">
+          <span style="color: {_severity_color('high')};">High</span>
+          <span>{summary.sla_config.high_hours:.0f}h</span>
+        </div>
+        <div class="threshold">
+          <span style="color: {_severity_color('medium')};">Medium</span>
+          <span>{summary.sla_config.medium_hours:.0f}h</span>
+        </div>
+        <div class="threshold">
+          <span style="color: {_severity_color('low')};">Low</span>
+          <span>{summary.sla_config.low_hours:.0f}h</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Analyst Leaderboard</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Analyst</th>
+          <th>Alerts</th>
+          <th>Incidents</th>
+          <th>False Positives</th>
+          <th>Avg Response</th>
+          <th>SLA Compliance</th>
+        </tr>
+      </thead>
+      <tbody>
+        {analyst_rows}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer">
+    SOC Metrics Dashboard -- Generated by soc-metrics-tracker
+  </div>
+
+</div>
+</body>
+</html>"""
+
+
+def write_dashboard(summary: MetricsSummary, output_path: Path) -> Path:
+    """Generate and write the HTML dashboard to a file.
+
+    Args:
+        summary: MetricsSummary with all computed metrics.
+        output_path: Path to write the HTML file.
+
+    Returns:
+        Path to the written file.
+    """
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    html_content = generate_dashboard_html(summary)
+    output_path.write_text(html_content, encoding="utf-8")
+    return output_path
