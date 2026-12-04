@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html
+import math
 from pathlib import Path
 
 from soc_metrics.models import MetricsSummary
@@ -133,6 +134,110 @@ def _build_sla_gauge_svg(rate: float, size: int = 150) -> str:
 </svg>"""
 
 
+def _build_donut_chart_svg(
+    data: dict[str, int],
+    color_fn: callable,  # type: ignore[valid-type]
+    size: int = 200,
+    label: str = "",
+) -> str:
+    """Build an inline SVG donut chart with legend."""
+    if not data or sum(data.values()) == 0:
+        return "<p style='color: #888;'>No data</p>"
+
+    total = sum(data.values())
+    cx, cy, r = size // 2, size // 2, size // 2 - 20
+    circumference = 2 * math.pi * r
+    offset = 0
+    slices = []
+    legend = []
+
+    for i, (label_text, value) in enumerate(data.items()):
+        pct = value / total
+        dash = pct * circumference
+        color = color_fn(label_text)
+        slices.append(
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" '
+            f'stroke="{color}" stroke-width="32" '
+            f'stroke-dasharray="{dash:.1f} {circumference - dash:.1f}" '
+            f'stroke-dashoffset="{-offset:.1f}" '
+            f'transform="rotate(-90 {cx} {cy})"/>'
+        )
+        offset += dash
+        legend.append(
+            f'<text x="{size + 10}" y="{28 + i * 20}" fill="{color}" '
+            f'font-size="12" font-family="monospace">'
+            f'● {label_text.replace("_", " ").title()} ({value})</text>'
+        )
+
+    center_text = label or str(total)
+    return (
+        f'<svg width="{size + 170}" height="{max(size, 28 + len(data) * 20)}" '
+        f'xmlns="http://www.w3.org/2000/svg">'
+        f'<circle cx="{cx}" cy="{cy}" r="{r - 16}" fill="#0d1117"/>'
+        + "".join(slices)
+        + f'<text x="{cx}" y="{cy + 6}" fill="#eee" font-size="18" '
+        f'text-anchor="middle" font-family="monospace" font-weight="bold">'
+        f'{center_text}</text>'
+        + "".join(legend) + "</svg>"
+    )
+
+
+def _build_analyst_comparison_svg(
+    analyst_stats: list,
+    width: int = 500,
+) -> str:
+    """Build a grouped horizontal bar chart comparing analyst workload."""
+    if not analyst_stats:
+        return ""
+
+    bar_h = 20
+    group_gap = 16
+    label_w = 120
+    chart_w = width - label_w - 60
+    total_h = len(analyst_stats) * (bar_h * 2 + group_gap) + 30
+
+    max_val = max(
+        max(s.alerts_handled, s.incidents_handled) for s in analyst_stats
+    ) or 1
+
+    lines = [
+        f'<svg width="{width}" height="{total_h}" xmlns="http://www.w3.org/2000/svg">',
+        f'<rect x="{label_w}" y="2" width="12" height="12" rx="2" fill="#3b82f6"/>',
+        f'<text x="{label_w + 16}" y="13" fill="#8b949e" font-size="11" '
+        f'font-family="monospace">Alerts</text>',
+        f'<rect x="{label_w + 80}" y="2" width="12" height="12" rx="2" fill="#a855f7"/>',
+        f'<text x="{label_w + 96}" y="13" fill="#8b949e" font-size="11" '
+        f'font-family="monospace">Incidents</text>',
+    ]
+
+    y = 24
+    for stat in analyst_stats:
+        lines.append(
+            f'<text x="{label_w - 8}" y="{y + bar_h}" fill="#ccc" '
+            f'font-size="12" text-anchor="end" font-family="monospace">'
+            f'{html.escape(stat.name[:14])}</text>'
+        )
+        a_w = int((stat.alerts_handled / max_val) * chart_w)
+        i_w = int((stat.incidents_handled / max_val) * chart_w)
+
+        lines.append(
+            f'<rect x="{label_w}" y="{y}" width="{a_w}" height="{bar_h - 2}" '
+            f'rx="3" fill="#3b82f6" opacity="0.85"/>'
+            f'<text x="{label_w + a_w + 6}" y="{y + bar_h - 6}" fill="#eee" '
+            f'font-size="11" font-family="monospace">{stat.alerts_handled}</text>'
+        )
+        lines.append(
+            f'<rect x="{label_w}" y="{y + bar_h}" width="{i_w}" height="{bar_h - 2}" '
+            f'rx="3" fill="#a855f7" opacity="0.85"/>'
+            f'<text x="{label_w + i_w + 6}" y="{y + bar_h * 2 - 6}" fill="#eee" '
+            f'font-size="11" font-family="monospace">{stat.incidents_handled}</text>'
+        )
+        y += bar_h * 2 + group_gap
+
+    lines.append("</svg>")
+    return "\n".join(lines)
+
+
 def _format_duration(seconds: float) -> str:
     """Format seconds into a human-readable duration string."""
     if seconds < 60:
@@ -167,6 +272,9 @@ def generate_dashboard_html(summary: MetricsSummary) -> str:
     status_chart = _build_bar_chart_svg(
         m.alerts_by_status, _status_color, width=450
     )
+    severity_donut = _build_donut_chart_svg(
+        m.alerts_by_severity, _severity_color, label="Alerts"
+    )
     incident_severity_chart = _build_bar_chart_svg(
         m.incidents_by_severity, _severity_color, width=450
     )
@@ -174,6 +282,7 @@ def generate_dashboard_html(summary: MetricsSummary) -> str:
         m.incidents_by_status, _status_color, width=450
     )
     sla_gauge = _build_sla_gauge_svg(m.sla_compliance_rate)
+    analyst_comparison = _build_analyst_comparison_svg(summary.analyst_stats)
 
     # Build analyst leaderboard rows
     analyst_rows = ""
@@ -405,6 +514,10 @@ def generate_dashboard_html(summary: MetricsSummary) -> str:
     <h2>Alert Distribution</h2>
     <div class="charts-grid">
       <div class="chart-card">
+        <h3>Severity Breakdown</h3>
+        {severity_donut}
+      </div>
+      <div class="chart-card">
         <h3>By Severity</h3>
         {severity_chart}
       </div>
@@ -457,6 +570,11 @@ def generate_dashboard_html(summary: MetricsSummary) -> str:
   </div>
 
   <div class="section">
+    <h2>Analyst Workload</h2>
+    <div class="chart-card" style="margin-bottom:24px;">
+      <h3>Alerts vs Incidents per Analyst</h3>
+      {analyst_comparison}
+    </div>
     <h2>Analyst Leaderboard</h2>
     <table>
       <thead>
