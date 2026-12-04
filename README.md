@@ -52,6 +52,14 @@ soc-metrics dashboard \
 soc-metrics export --alerts samples/alerts.csv --incidents samples/incidents.csv --format json --output metrics
 ```
 
+
+## Docker
+
+```bash
+docker build -t rumaiiis/soc-metrics-tracker .
+docker run --rm rumaiiis/soc-metrics-tracker --help
+```
+
 ## Sample output
 
 ```text
