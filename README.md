@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/rumaiiis/soc-metrics-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/rumaiiis/soc-metrics-tracker/actions/workflows/ci.yml)
 
+![Python](https://img.shields.io/badge/python-3.9%2B-blue?style=flat-square) ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+
 Calculates MTTD, MTTR, false positive rate, SLA compliance, and analyst workload from alert/incident CSV or JSON exports. Outputs an HTML dashboard, Markdown report, or structured data for further analysis.
 
 Built because every SOC manager asks "what are our numbers?" and the answer shouldn't require a Splunk dashboard build.
@@ -128,6 +130,7 @@ pytest -v
 
 - [sentinel-coverage-dashboard](https://github.com/rumaiiis/sentinel-coverage-dashboard) -- ATT&CK coverage mapping for Sentinel
 - [ir-playbook-runner](https://github.com/rumaiiis/ir-playbook-runner) -- YAML-based IR playbook execution
+- [log-source-monitor](https://github.com/rumaiiis/log-source-monitor) -- SIEM log source health monitoring
 
 ## Author
 
