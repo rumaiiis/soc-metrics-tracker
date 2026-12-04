@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 from soc_metrics import __version__
+from soc_metrics.analyst_benchmark import compute_benchmarks, print_benchmark_report
 from soc_metrics.dashboard import write_dashboard
 from soc_metrics.exporter import export_metrics
 from soc_metrics.handover import write_handover
@@ -14,6 +15,7 @@ from soc_metrics.ingest import load_alerts, load_incidents
 from soc_metrics.metrics import compute_all_metrics
 from soc_metrics.models import SLAConfig
 from soc_metrics.sample_data import generate_sample_files
+from soc_metrics.shift_coverage import analyze_coverage, print_coverage_report
 from soc_metrics.trends import compute_trends, format_trend_table
 
 
@@ -260,6 +262,24 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Warn when resolution time exceeds this percent of SLA (default: 80).",
     )
 
+    # --- benchmark subcommand ---
+    bench_parser = subparsers.add_parser(
+        "benchmark",
+        help="Compare analyst performance against team baselines.",
+    )
+    bench_parser.add_argument("--alerts", type=Path, required=True)
+    bench_parser.add_argument("--incidents", type=Path, required=True)
+    bench_parser.add_argument("--sla-hours", type=float, default=4.0)
+
+    # --- coverage subcommand ---
+    coverage_parser = subparsers.add_parser(
+        "coverage",
+        help="Analyze shift coverage and identify gaps in analyst availability.",
+    )
+    coverage_parser.add_argument("--alerts", type=Path, required=True)
+    coverage_parser.add_argument("--incidents", type=Path, required=True)
+    coverage_parser.add_argument("--shift-hours", type=int, default=8)
+
     # --- generate-samples subcommand ---
     sample_parser = subparsers.add_parser(
         "generate-samples",
@@ -469,6 +489,33 @@ def _cmd_sla_check(args: argparse.Namespace) -> int:
         return 1
 
 
+def _cmd_benchmark(args: argparse.Namespace) -> int:
+    """Handle the benchmark subcommand."""
+    try:
+        alerts = load_alerts(args.alerts)
+        incidents = load_incidents(args.incidents)
+        sla_config = _make_sla_config(args.sla_hours)
+        report = compute_benchmarks(alerts, incidents, sla_config)
+        print_benchmark_report(report)
+        return 0
+    except (FileNotFoundError, ValueError) as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 1
+
+
+def _cmd_coverage(args: argparse.Namespace) -> int:
+    """Handle the coverage subcommand."""
+    try:
+        alerts = load_alerts(args.alerts)
+        incidents = load_incidents(args.incidents)
+        report = analyze_coverage(alerts, incidents, shift_hours=args.shift_hours)
+        print_coverage_report(report)
+        return 0
+    except (FileNotFoundError, ValueError) as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 1
+
+
 def _cmd_generate_samples(args: argparse.Namespace) -> int:
     """Handle the generate-samples subcommand."""
     alerts_path, incidents_path = generate_sample_files(args.output_dir, args.seed)
@@ -495,6 +542,8 @@ def main(argv: list[str] | None = None) -> int:
         "trend": _cmd_trend,
         "handover": _cmd_handover,
         "sla-check": _cmd_sla_check,
+        "benchmark": _cmd_benchmark,
+        "coverage": _cmd_coverage,
         "generate-samples": _cmd_generate_samples,
     }
 
