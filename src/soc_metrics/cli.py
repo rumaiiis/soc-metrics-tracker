@@ -9,10 +9,12 @@ from pathlib import Path
 from soc_metrics import __version__
 from soc_metrics.dashboard import write_dashboard
 from soc_metrics.exporter import export_metrics
+from soc_metrics.handover import write_handover
 from soc_metrics.ingest import load_alerts, load_incidents
 from soc_metrics.metrics import compute_all_metrics
 from soc_metrics.models import SLAConfig
 from soc_metrics.sample_data import generate_sample_files
+from soc_metrics.trends import compute_trends, format_trend_table
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -160,6 +162,104 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Default SLA threshold in hours (default: 4.0).",
     )
 
+    # --- trend subcommand ---
+    trend_parser = subparsers.add_parser(
+        "trend",
+        help="Show metric trends over weekly or monthly intervals.",
+    )
+    trend_parser.add_argument(
+        "--alerts",
+        type=Path,
+        required=True,
+        help="Path to alerts CSV or JSON file.",
+    )
+    trend_parser.add_argument(
+        "--incidents",
+        type=Path,
+        required=True,
+        help="Path to incidents CSV or JSON file.",
+    )
+    trend_parser.add_argument(
+        "--interval",
+        choices=["weekly", "monthly"],
+        default="weekly",
+        help="Trend interval (default: weekly).",
+    )
+    trend_parser.add_argument(
+        "--sla-hours",
+        type=float,
+        default=4.0,
+        help="Default SLA threshold in hours (default: 4.0).",
+    )
+
+    # --- handover subcommand ---
+    handover_parser = subparsers.add_parser(
+        "handover",
+        help="Generate a shift handover report.",
+    )
+    handover_parser.add_argument(
+        "--alerts",
+        type=Path,
+        required=True,
+        help="Path to alerts CSV or JSON file.",
+    )
+    handover_parser.add_argument(
+        "--incidents",
+        type=Path,
+        required=True,
+        help="Path to incidents CSV or JSON file.",
+    )
+    handover_parser.add_argument(
+        "--output",
+        "-o",
+        type=Path,
+        default=Path("handover.txt"),
+        help="Output file path (default: handover.txt).",
+    )
+    handover_parser.add_argument(
+        "--format",
+        "-f",
+        choices=["text", "html"],
+        default="text",
+        help="Report format (default: text).",
+    )
+    handover_parser.add_argument(
+        "--shift-hours",
+        type=int,
+        default=8,
+        help="Shift length in hours (default: 8).",
+    )
+    handover_parser.add_argument(
+        "--shift-name",
+        type=str,
+        default="",
+        help="Shift label (e.g. 'Night Shift').",
+    )
+
+    # --- sla-check subcommand ---
+    sla_parser = subparsers.add_parser(
+        "sla-check",
+        help="Check for SLA breaches and near-misses.",
+    )
+    sla_parser.add_argument(
+        "--incidents",
+        type=Path,
+        required=True,
+        help="Path to incidents CSV or JSON file.",
+    )
+    sla_parser.add_argument(
+        "--sla-hours",
+        type=float,
+        default=4.0,
+        help="Default SLA threshold in hours (default: 4.0).",
+    )
+    sla_parser.add_argument(
+        "--warn-pct",
+        type=float,
+        default=80.0,
+        help="Warn when resolution time exceeds this percent of SLA (default: 80).",
+    )
+
     # --- generate-samples subcommand ---
     sample_parser = subparsers.add_parser(
         "generate-samples",
@@ -283,6 +383,92 @@ def _cmd_export(args: argparse.Namespace) -> int:
         return 1
 
 
+def _cmd_trend(args: argparse.Namespace) -> int:
+    """Handle the trend subcommand."""
+    try:
+        alerts = load_alerts(args.alerts)
+        incidents = load_incidents(args.incidents)
+        sla_config = _make_sla_config(args.sla_hours)
+        rows = compute_trends(alerts, incidents, sla_config, args.interval)
+        print(format_trend_table(rows))
+        return 0
+    except (FileNotFoundError, ValueError) as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 1
+
+
+def _cmd_handover(args: argparse.Namespace) -> int:
+    """Handle the handover subcommand."""
+    try:
+        alerts = load_alerts(args.alerts)
+        incidents = load_incidents(args.incidents)
+        output = write_handover(
+            alerts, incidents, args.output,
+            fmt=args.format,
+            shift_hours=args.shift_hours,
+            shift_name=args.shift_name,
+        )
+        print(f"Handover report written: {output}")
+        return 0
+    except (FileNotFoundError, ValueError) as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 1
+
+
+def _cmd_sla_check(args: argparse.Namespace) -> int:
+    """Handle the sla-check subcommand."""
+    try:
+        incidents = load_incidents(args.incidents)
+        sla_config = _make_sla_config(args.sla_hours)
+        warn_fraction = args.warn_pct / 100.0
+
+        breached = []
+        at_risk = []
+
+        for inc in incidents:
+            if inc.resolution_time_seconds is None:
+                continue
+            threshold = sla_config.get_threshold_seconds(inc.severity)
+            ratio = inc.resolution_time_seconds / threshold if threshold > 0 else 0
+
+            if ratio > 1.0:
+                breached.append((inc, ratio))
+            elif ratio >= warn_fraction:
+                at_risk.append((inc, ratio))
+
+        print("=" * 60)
+        print("  SLA Breach Report")
+        print("=" * 60)
+
+        if breached:
+            print(f"\n  BREACHED ({len(breached)}):")
+            for inc, ratio in sorted(breached, key=lambda x: -x[1]):
+                hours = inc.resolution_time_seconds / 3600
+                print(
+                    f"    {inc.incident_id} [{inc.severity.value}] "
+                    f"{hours:.1f}h resolution ({ratio:.0%} of SLA) "
+                    f"-- {inc.title[:50]}"
+                )
+        else:
+            print("\n  No SLA breaches found.")
+
+        if at_risk:
+            print(f"\n  AT RISK ({len(at_risk)}):")
+            for inc, ratio in sorted(at_risk, key=lambda x: -x[1]):
+                hours = inc.resolution_time_seconds / 3600
+                print(
+                    f"    {inc.incident_id} [{inc.severity.value}] "
+                    f"{hours:.1f}h resolution ({ratio:.0%} of SLA) "
+                    f"-- {inc.title[:50]}"
+                )
+
+        print("=" * 60)
+        return 0
+    except (FileNotFoundError, ValueError) as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 1
+
+
 def _cmd_generate_samples(args: argparse.Namespace) -> int:
     """Handle the generate-samples subcommand."""
     alerts_path, incidents_path = generate_sample_files(args.output_dir, args.seed)
@@ -306,6 +492,9 @@ def main(argv: list[str] | None = None) -> int:
         "metrics": _cmd_metrics,
         "dashboard": _cmd_dashboard,
         "export": _cmd_export,
+        "trend": _cmd_trend,
+        "handover": _cmd_handover,
+        "sla-check": _cmd_sla_check,
         "generate-samples": _cmd_generate_samples,
     }
 

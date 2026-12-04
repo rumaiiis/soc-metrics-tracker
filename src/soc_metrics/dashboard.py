@@ -238,6 +238,66 @@ def _build_analyst_comparison_svg(
     return "\n".join(lines)
 
 
+def _build_sparkline_svg(values: list[float], width: int = 120, height: int = 32, color: str = "#58a6ff") -> str:
+    """Build a tiny inline sparkline SVG from a list of values."""
+    if len(values) < 2:
+        return ""
+    min_v = min(values)
+    max_v = max(values)
+    span = max_v - min_v if max_v != min_v else 1.0
+    step = width / (len(values) - 1)
+    points = []
+    for i, v in enumerate(values):
+        x = i * step
+        y = height - 4 - ((v - min_v) / span) * (height - 8)
+        points.append(f"{x:.1f},{y:.1f}")
+    path = " ".join(points)
+    return (
+        f'<svg width="{width}" height="{height}" xmlns="http://www.w3.org/2000/svg">'
+        f'<polyline points="{path}" fill="none" stroke="{color}" '
+        f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+        f'</svg>'
+    )
+
+
+def _build_kpi_gauge_svg(
+    value: float,
+    target: float,
+    label: str,
+    unit: str = "",
+    lower_is_better: bool = False,
+    size: int = 140,
+) -> str:
+    """Build a KPI gauge with target indicator and trend arrow."""
+    center = size // 2
+    radius = center - 18
+    circumference = 2 * math.pi * radius
+
+    if lower_is_better:
+        pct = max(0, min(100, (1 - value / target) * 100)) if target > 0 else 0
+        color = "#2ecc71" if value <= target else "#e74c3c"
+    else:
+        pct = max(0, min(100, (value / target) * 100)) if target > 0 else 0
+        color = "#2ecc71" if value >= target else "#e74c3c"
+
+    filled = (pct / 100) * circumference
+
+    display_val = f"{value:.1f}{unit}" if unit else f"{value:.1f}"
+
+    return f"""<svg width="{size}" height="{size + 24}" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="{center}" cy="{center}" r="{radius}" fill="none" stroke="#21262d" stroke-width="10"/>
+  <circle cx="{center}" cy="{center}" r="{radius}" fill="none" stroke="{color}" stroke-width="10"
+    stroke-dasharray="{filled:.1f} {circumference:.1f}" stroke-linecap="round"
+    transform="rotate(-90 {center} {center})"/>
+  <text x="{center}" y="{center - 2}" fill="#eee" font-size="16" text-anchor="middle"
+    font-family="monospace" font-weight="bold">{display_val}</text>
+  <text x="{center}" y="{center + 16}" fill="#8b949e" font-size="10" text-anchor="middle"
+    font-family="monospace">target: {target:.1f}{unit}</text>
+  <text x="{center}" y="{size + 16}" fill="#8b949e" font-size="11" text-anchor="middle"
+    font-family="sans-serif">{html.escape(label)}</text>
+</svg>"""
+
+
 def _format_duration(seconds: float) -> str:
     """Format seconds into a human-readable duration string."""
     if seconds < 60:
@@ -283,6 +343,23 @@ def generate_dashboard_html(summary: MetricsSummary) -> str:
     )
     sla_gauge = _build_sla_gauge_svg(m.sla_compliance_rate)
     analyst_comparison = _build_analyst_comparison_svg(summary.analyst_stats)
+
+    mttd_gauge = _build_kpi_gauge_svg(
+        m.mttd_minutes, summary.sla_config.medium_hours * 15,
+        "MTTD", "m", lower_is_better=True,
+    )
+    mttr_gauge = _build_kpi_gauge_svg(
+        m.mttr_hours, summary.sla_config.medium_hours,
+        "MTTR", "h", lower_is_better=True,
+    )
+    fp_gauge = _build_kpi_gauge_svg(
+        m.false_positive_rate, 25.0,
+        "FP Rate", "%", lower_is_better=True,
+    )
+    sla_kpi_gauge = _build_kpi_gauge_svg(
+        m.sla_compliance_rate, 90.0,
+        "SLA Compliance", "%", lower_is_better=False,
+    )
 
     # Build analyst leaderboard rows
     analyst_rows = ""
@@ -507,6 +584,16 @@ def generate_dashboard_html(summary: MetricsSummary) -> str:
       <div class="label">Total Incidents</div>
       <div class="value">{m.total_incidents}</div>
       <div class="unit">this period</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>KPI Targets</h2>
+    <div style="display:flex;justify-content:space-around;flex-wrap:wrap;background:#161b22;border:1px solid #21262d;border-radius:8px;padding:24px;">
+      {mttd_gauge}
+      {mttr_gauge}
+      {fp_gauge}
+      {sla_kpi_gauge}
     </div>
   </div>
 
