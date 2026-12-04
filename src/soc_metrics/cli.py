@@ -20,6 +20,14 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="soc-metrics",
         description="SOC performance metrics calculator and dashboard generator.",
+        epilog=(
+            "examples:\n"
+            "  soc-metrics demo                              Generate sample data and dashboard\n"
+            "  soc-metrics metrics --alerts a.csv --incidents i.csv\n"
+            "  soc-metrics dashboard --alerts a.csv --incidents i.csv -o ./report\n"
+            "  soc-metrics export --alerts a.csv --incidents i.csv --format json\n"
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(
         "--version",
