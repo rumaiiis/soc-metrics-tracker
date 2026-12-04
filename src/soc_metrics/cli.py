@@ -22,10 +22,22 @@ def _build_parser() -> argparse.ArgumentParser:
         description="SOC performance metrics calculator and dashboard generator.",
         epilog=(
             "examples:\n"
-            "  soc-metrics demo                              Generate sample data and dashboard\n"
-            "  soc-metrics metrics --alerts a.csv --incidents i.csv\n"
-            "  soc-metrics dashboard --alerts a.csv --incidents i.csv -o ./report\n"
-            "  soc-metrics export --alerts a.csv --incidents i.csv --format json\n"
+            "  soc-metrics generate-samples -o samples/\n"
+            "      Generate synthetic alert and incident CSV files\n\n"
+            "  soc-metrics ingest --alerts alerts.csv --incidents incidents.csv\n"
+            "      Validate and ingest data files without computing metrics\n\n"
+            "  soc-metrics metrics --alerts alerts.csv --incidents incidents.csv\n"
+            "      Compute and display MTTD, MTTR, FP rate, and SLA compliance\n\n"
+            "  soc-metrics metrics --alerts a.csv --incidents i.csv --sla-hours 2.0\n"
+            "      Use a stricter 2-hour SLA baseline for compliance calculation\n\n"
+            "  soc-metrics dashboard --alerts a.csv --incidents i.csv -o report.html\n"
+            "      Generate an HTML dashboard with charts and analyst leaderboard\n\n"
+            "  soc-metrics export --alerts a.csv --incidents i.csv --format json -o metrics\n"
+            "      Export metrics to JSON for downstream processing\n\n"
+            "  soc-metrics export --alerts a.csv --incidents i.csv --format markdown\n"
+            "      Export metrics as a Markdown table for documentation\n\n"
+            "  soc-metrics export --alerts a.csv --incidents i.csv --format csv -o kpis\n"
+            "      Export core KPI values to CSV\n"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
