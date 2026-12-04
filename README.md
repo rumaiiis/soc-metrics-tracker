@@ -50,6 +50,31 @@ soc-metrics dashboard \
 soc-metrics export --alerts samples/alerts.csv --incidents samples/incidents.csv --format json --output metrics
 ```
 
+## Sample output
+
+```text
+$ soc-metrics report --alerts samples/alerts.csv --incidents samples/incidents.csv
+
+SOC Performance Report (2026-11-01 to 2026-11-30)
+==================================================
+  Alerts processed:     1,247
+  Incidents created:      89
+  Alert-to-incident:    14.0:1
+
+  MTTD (mean):          4m 32s
+  MTTR (mean):         47m 18s
+  False positive rate:  23.4%
+  SLA compliance:       91.0%
+
+  Analyst workload:
+    analyst-1            28 incidents (31.5%)
+    analyst-2            24 incidents (27.0%)
+    analyst-3            21 incidents (23.6%)
+    analyst-4            16 incidents (18.0%)
+
+  [+] HTML report saved to output/soc_metrics_report.html
+```
+
 ## What it measures
 
 | Metric | What it tells you |
