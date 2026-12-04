@@ -1,0 +1,84 @@
+$ soc-metrics calculate --alerts samples/alerts.csv --incidents samples/incidents.csv
+
+Loading data...
+  Alerts:    1,247 records (2026-11-01 to 2026-11-30)
+  Incidents: 83 records
+
+Computing metrics...
+
+=============================================================
+              SOC Performance Report -- November 2026
+=============================================================
+
+DETECTION METRICS
+  Mean Time to Detect (MTTD):       14m 22s
+  Median Time to Detect:             8m 05s
+  P95 Time to Detect:               47m 30s
+
+RESPONSE METRICS
+  Mean Time to Respond (MTTR):      1h 42m
+  Median Time to Respond:           1h 08m
+  P95 Time to Respond:              5h 15m
+  Mean Time to Close:               6h 33m
+
+ALERT QUALITY
+  Total alerts:                     1,247
+  True positives:                   312  (25.0%)
+  False positives:                  891  (71.5%)
+  Pending triage:                   44   (3.5%)
+  False positive rate:              74.1%
+  Alert-to-incident ratio:          15.0:1
+
+INCIDENT BREAKDOWN
+  Critical:                         4    (4.8%)
+  High:                             18   (21.7%)
+  Medium:                           37   (44.6%)
+  Low:                              24   (28.9%)
+
+SLA COMPLIANCE
+  P1 response within 15m:          75.0%  (3/4)
+  P2 response within 1h:           83.3%  (15/18)
+  P3 response within 4h:           91.9%  (34/37)
+  Overall SLA met:                  86.7%
+
+ANALYST PERFORMANCE
+  Analyst        Closed   Avg MTTR    FP Rate   SLA %
+  ----------------------------------------------------------------
+  analyst-1      28       1h 15m      68.2%     92.9%
+  analyst-2      23       1h 38m      76.1%     87.0%
+  analyst-3      19       2h 05m      71.4%     84.2%
+  analyst-4      13       2h 22m      80.0%     76.9%
+
+TOP DETECTION RULES (by true positive count)
+  1. brute_force_entra_signin        42 TP   12 FP   ratio 3.5:1
+  2. encoded_powershell_execution    38 TP    5 FP   ratio 7.6:1
+  3. suspicious_service_install      31 TP   28 FP   ratio 1.1:1
+  4. rdp_from_external_ip            29 TP   64 FP   ratio 0.5:1
+  5. lsass_memory_dump               27 TP    1 FP   ratio 27.0:1
+
+NOISIEST RULES (highest false positive rate)
+  1. dns_query_rare_domain           96.2% FP  (127 FP / 132 total)
+  2. rdp_from_external_ip            68.8% FP  (64 FP / 93 total)
+  3. large_file_upload               65.1% FP  (56 FP / 86 total)
+
+[+] HTML dashboard written to: output/soc-dashboard.html
+[+] JSON export written to:    output/metrics.json
+[+] Markdown report written to: output/report.md
+
+
+$ soc-metrics trends --alerts samples/alerts.csv --incidents samples/incidents.csv --window 7d
+
+Weekly trends (last 4 weeks):
+
+Week           Alerts   Incidents   MTTD      MTTR      FP Rate
+--------------------------------------------------------------
+Nov 04-10      298      19          12m 44s   1h 31m    72.8%
+Nov 11-17      321      22          15m 10s   1h 48m    75.4%
+Nov 18-24      314      21          13m 55s   1h 39m    73.6%
+Nov 25-30      314      21          15m 38s   1h 52m    74.5%
+
+Direction:
+  MTTD:    +2m 54s vs first week (trending up -- investigate)
+  MTTR:    +21m vs first week (trending up)
+  FP Rate: +1.7% (stable)
+  Volume:  +5.4% (slight increase)
