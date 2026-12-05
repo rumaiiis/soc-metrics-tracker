@@ -3,6 +3,7 @@
 [![CI](https://github.com/rumaiiis/soc-metrics-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/rumaiiis/soc-metrics-tracker/actions/workflows/ci.yml)
 
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue?style=flat-square) ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+[![CodeQL](https://github.com/rumaiiis/soc-metrics-tracker/actions/workflows/codeql.yml/badge.svg)](https://github.com/rumaiiis/soc-metrics-tracker/actions/workflows/codeql.yml)
 
 Calculates MTTD, MTTR, false positive rate, SLA compliance, and analyst workload from alert/incident CSV or JSON exports. Outputs an HTML dashboard, Markdown report, or structured data for further analysis.
 

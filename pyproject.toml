@@ -23,6 +23,12 @@ classifiers = [
     "Topic :: Security",
 ]
 
+[project.urls]
+Homepage = "https://github.com/rumaiiis/soc-metrics-tracker"
+Repository = "https://github.com/rumaiiis/soc-metrics-tracker"
+Documentation = "https://rumaiiis.github.io/soc-metrics-tracker"
+Issues = "https://github.com/rumaiiis/soc-metrics-tracker/issues"
+
 [project.scripts]
 soc-metrics = "soc_metrics.cli:main"
 
